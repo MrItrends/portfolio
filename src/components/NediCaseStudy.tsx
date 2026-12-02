@@ -218,11 +218,17 @@ export default function NediCaseStudy() {
           <h2 className={styles.h2}>In Conclusion</h2>
           <div className={styles.body}>
             <p>
-              NEDI was an MVP which got presented to the vice president of
-              Nigeria. My role was to deliver the design and this was a one-time
-              project and as at the time of writing this case study, the project
-              still lies at the desk of the Federal Government with fingers
-              crossed it would be taken further ahead.
+              NEDI was an MVP I designed for a client, who took it to the
+              Federal Government. My role was to deliver the design, and it was
+              a one-time project. I wasn&rsquo;t part of the presentation, and
+              the project has not moved forward since, so there is no launch or
+              usage to report.
+            </p>
+            <p>
+              What I can stand behind is the design itself: one platform that
+              works for six very different kinds of user, from government
+              officials to school administrators, kept clear and simple for
+              people who need answers, not complexity.
             </p>
           </div>
         </section>
