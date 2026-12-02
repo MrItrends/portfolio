@@ -1,5 +1,8 @@
+/* Built with AI — a bordered table. Layout depends on screen width only, never on
+   whether the device claims to support hover (touch laptops often say it doesn't). */
+
 .section {
-  background: var(--color-soft);
+  background: var(--color-bg);
   padding: 80px var(--page-margin) 106px;
 }
 
@@ -36,74 +39,79 @@
   border-top: 1px solid rgba(10, 10, 10, 0.14);
 }
 
+/* ---------- Desktop: number | name | description | (room for the screenshot) ---------- */
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) 9rem auto;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding: 1.35rem 0;
+  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 22rem);
+  min-height: 7rem;
   border-bottom: 1px solid rgba(10, 10, 10, 0.14);
+  color: #666;
+  cursor: pointer;
   transition:
     background-color var(--duration-base) var(--ease),
-    opacity var(--duration-base) var(--ease),
-    padding-left var(--duration-base) var(--ease);
+    color var(--duration-base) var(--ease);
 }
 
-/* The inline screenshot is only for touch screens. */
+.current {
+  background: var(--color-soft);
+  color: var(--color-ink);
+}
+
+/* The inline screenshot is only for narrow screens. */
 .inline {
   display: none;
 }
 
-/* Hovering a row: it lifts onto white, the others step back. */
-@media (hover: hover) and (min-width: 901px) {
-  /* Leave the right-hand space free for the screenshot, like an index with a margin. */
-  .row {
-    padding-right: min(26vw, 22rem);
-  }
-
-  .list[data-active] .row:not(.current) {
-    opacity: 0.4;
-  }
-
-  .row.current {
-    background: var(--color-bg);
-    padding-left: 1rem;
-  }
+.num {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .name {
-  font-weight: 600;
-  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
-  letter-spacing: -0.012em;
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  border-left: 1px solid rgba(10, 10, 10, 0.14);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.desc {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.25rem 2rem;
+  border-left: 1px solid rgba(10, 10, 10, 0.14);
 }
 
 .short {
-  color: var(--color-muted);
-}
-
-.row.current .short {
-  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.45;
 }
 
 .stat {
-  justify-self: start;
-  padding: 0.25em 0.8em;
+  padding: 0.2em 0.75em;
   border-radius: 999px;
-  border: 1px solid rgba(10, 10, 10, 0.3);
-  font-size: 0.8125rem;
+  border: 1px solid currentColor;
+  font-size: 0.75rem;
   white-space: nowrap;
+  opacity: 0.85;
 }
 
-.arrow {
-  font-size: 1.25rem;
-}
-
-/* ---------- The screenshot that glides between rows ---------- */
+/* ---------- The screenshot, in the empty right-hand column ---------- */
 .preview {
   position: absolute;
   top: 0;
   right: 0;
-  width: min(24vw, 20rem);
+  width: min(22vw, 20rem);
   aspect-ratio: 16 / 10;
   border-radius: 18px;
   overflow: hidden;
@@ -111,10 +119,15 @@
   box-shadow: 0 18px 50px rgba(10, 10, 10, 0.18);
   opacity: 0;
   pointer-events: none;
-  transition:
-    opacity 0.25s var(--ease),
-    transform 0.5s var(--ease);
+  transition: opacity 0.2s var(--ease);
   z-index: 2;
+}
+
+/* Glide between rows once it is showing; appear in place the first time. */
+.preview[data-glide] {
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.45s var(--ease);
 }
 
 .preview[data-on] {
@@ -129,52 +142,62 @@
   object-fit: cover;
   object-position: top center;
   opacity: 0;
-  transition: opacity 0.25s var(--ease);
+  transition: opacity 0.2s var(--ease);
 }
 
 .shotOn {
   opacity: 1;
 }
 
-@media (hover: none), (max-width: 900px) {
+/* ---------- Narrow screens: stack the cells, thumbnail inside the row ---------- */
+@media (max-width: 900px) {
+  .section {
+    padding: 56px var(--page-margin) 64px;
+  }
+
   .preview {
     display: none;
   }
-}
 
-@media (max-width: 900px), (hover: none) {
   .row {
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-    gap: 0.35rem 1rem;
-    padding: 1rem 0;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-areas:
+      "thumb name"
+      "thumb desc";
+    column-gap: 1rem;
     align-items: center;
+    min-height: 0;
+    padding: 1rem 0;
+    color: var(--color-ink);
   }
+
   .inline {
+    grid-area: thumb;
     display: block;
-    grid-row: 1 / span 3;
     width: 4.5rem;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
     border-radius: 8px;
-    background: var(--color-bg);
+    background: var(--color-soft);
   }
-  .name,
-  .short,
-  .stat {
-    grid-column: 2;
-  }
-  .stat {
-    margin-top: 0.15rem;
-  }
-  .arrow {
-    grid-column: 3;
-    grid-row: 1;
-  }
-}
 
-@media (max-width: 768px) {
-  .section {
-    padding: 56px var(--page-margin) 64px;
+  .num {
+    display: none;
+  }
+
+  .name {
+    grid-area: name;
+    padding: 0;
+    border-left: 0;
+    font-size: 1.125rem;
+  }
+
+  .desc {
+    grid-area: desc;
+    padding: 0.25rem 0 0;
+    border-left: 0;
+    gap: 0.4rem;
+    color: var(--color-muted);
   }
 }
