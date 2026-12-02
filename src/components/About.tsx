@@ -1,4 +1,4 @@
-import Image from "next/image";
+import AvatarTurntable from "./AvatarTurntable";
 import styles from "./About.module.css";
 
 const ROLES = [
@@ -13,13 +13,7 @@ export default function About() {
   return (
     <section id="about" className={styles.about} aria-label="About Joshua Jumbo">
       <div className={styles.portrait}>
-        <Image
-          src="/media/about-portrait.webp"
-          alt="Joshua Jumbo"
-          fill
-          sizes="(max-width: 768px) 100vw, 30vw"
-          className={styles.img}
-        />
+        <AvatarTurntable />
       </div>
 
       <div className={styles.copy}>
