@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import AmbientSound from "./AmbientSound";
 import CookieConsent from "./CookieConsent";
 import ChatWidget from "./ChatWidget";
 import MotionReveal from "./MotionReveal";
@@ -21,7 +20,6 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
-      <AmbientSound />
       <CookieConsent />
       <ChatWidget />
       <MotionReveal />

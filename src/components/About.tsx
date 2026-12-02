@@ -1,59 +1,47 @@
-import { SITE, mailto } from "@/lib/site";
-import AboutStack from "./AboutStack";
+import Image from "next/image";
 import styles from "./About.module.css";
 
-/**
- * About — a photo-pile "experience" up top (see AboutStack), then a short
- * positioning statement split across two columns so a recruiter can gauge
- * fit quickly: the headline on the left, the supporting detail + CTA right.
- */
+const ROLES = [
+  { year: "2026", company: "Idealoft Studio", role: "UI/UX Designer" },
+  { year: "2025", company: "3MTT", role: "Product Designer" },
+  { year: "2022", company: "Edukoya", role: "Product Designer" },
+  { year: "2021", company: "AI Planet", role: "UI/UX Designer" },
+];
+
+/** About — one statement, one paragraph, a portrait and the career timeline. */
 export default function About() {
   return (
     <section id="about" className={styles.about} aria-label="About Joshua Jumbo">
-      <p className={styles.kicker} data-reveal="fade">
-        About
-      </p>
+      <div className={styles.portrait}>
+        <Image
+          src="/media/about-portrait.webp"
+          alt="Joshua Jumbo"
+          fill
+          sizes="(max-width: 768px) 100vw, 30vw"
+          className={styles.img}
+        />
+      </div>
 
-      <AboutStack />
+      <div className={styles.copy}>
+        <h2 className={`display ${styles.statement}`}>
+          Understanding before interface.
+        </h2>
+        <p className={styles.text}>
+          I frame the real problem before touching a screen. Six years across
+          edtech, fintech, healthtech and AI, from a government data MVP
+          presented to Nigeria&rsquo;s Vice President to healthcare platforms for
+          New York clinics.
+        </p>
 
-      <div className={styles.split}>
-        <div className={styles.left} data-reveal="">
-          <p className={styles.lead}>
-            I&rsquo;m a product designer who starts with understanding &mdash;
-            framing the real problem before touching an interface.
-          </p>
-        </div>
-
-        <div className={styles.right} data-reveal="" data-d="90">
-          <p className={styles.text}>
-            Over the past six years I&rsquo;ve shaped web and mobile products
-            across edtech, fintech, healthtech and AI &mdash; from a government
-            education-data MVP presented to Nigeria&rsquo;s Vice President, to
-            fintech tools for small businesses and healthcare platforms for New
-            York clinics.
-          </p>
-          <p className={styles.text}>
-            I care about clarity, systems thinking, and building products people
-            genuinely understand and trust.
-          </p>
-          <p className={styles.availability}>
-            Currently open to product design roles &mdash; full-time or
-            freelance.
-          </p>
-          <a
-            className={styles.cta}
-            href={SITE.bookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Book a call
-          </a>
-          {mailto() && (
-            <a className={styles.cta} href={mailto()!}>
-              Email me
-            </a>
-          )}
-        </div>
+        <ul className={styles.roles} aria-label="Experience">
+          {ROLES.map((r) => (
+            <li key={r.year + r.company} className={styles.role}>
+              <span className={styles.year}>{r.year}</span>
+              <span className={styles.company}>{r.company}</span>
+              <span className={styles.title}>{r.role}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

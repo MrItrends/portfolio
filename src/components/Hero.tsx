@@ -1,19 +1,20 @@
-import { SITE, mailto } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import HeroFilm from "./HeroFilm";
 import styles from "./Hero.module.css";
 
 /**
- * Landing hero — built for a 10-second read. Who (name), what (role + domains),
- * proof (years, a national-scale project, current role), availability, and the
- * next step. Plain server-rendered content: never hidden behind an animation.
+ * Hero — modelled on a calm, type-led product page: wordmark and quiet nav, one
+ * big headline, one big pill of motion, then a single line and a link. Nothing
+ * else. Plain server-rendered content, never hidden behind an animation.
  */
 export default function Hero() {
-  const email = mailto();
-
   return (
-    <section className={styles.heroWrap} aria-label="Introduction">
-      <header className={styles.header}>
-        <span className={styles.identity}>{SITE.name}</span>
-        <nav className={styles.nav} aria-label="Primary">
+    <section className={styles.hero} aria-label="Introduction">
+      <header className={styles.nav}>
+        <a href="#top" className={styles.wordmark}>
+          Joshua Jumbo
+        </a>
+        <nav className={styles.links} aria-label="Primary">
           <a href="#work">Work</a>
           <a href="#built">Built with AI</a>
           <a href="#about">About</a>
@@ -22,7 +23,7 @@ export default function Hero() {
           </a>
         </nav>
         <a
-          className={styles.contact}
+          className={styles.pill}
           href={SITE.bookUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -31,64 +32,34 @@ export default function Hero() {
         </a>
       </header>
 
-      <div className={styles.body}>
-        <p className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
-          Open to product design roles &middot; full-time or freelance
-        </p>
-
-        <h1 className={styles.headline}>
-          Product designer for fintech, edtech, healthtech and AI products.
+      <div className={styles.body} id="top">
+        <h1 className={`display ${styles.headline}`}>
+          Product designer for fintech, edtech &amp; AI.
         </h1>
 
-        <p className={styles.sub}>
-          Six years shaping web and mobile products &mdash; from a national
-          education-data platform presented to Nigeria&rsquo;s Vice President to
-          an AI sales app tried by 80+ people. Currently UI/UX Designer
-          at Idealoft Studio.
-        </p>
+        <HeroFilm />
 
-        <div className={styles.actions}>
-          <a className={styles.primary} href="#work">
-            See selected work
-          </a>
-          <a
-            className={styles.secondary}
-            href={SITE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Resume
-          </a>
-          {email && (
-            <a className={styles.secondary} href={email}>
-              Email me
-            </a>
-          )}
-          <a
-            className={styles.secondary}
-            href={SITE.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
+        <div className={styles.row}>
+          <h2 className={`display ${styles.sub}`}>
+            Open to roles.
+            <br />
+            Full-time or freelance.
+          </h2>
+          <div className={styles.aside}>
+            <p className={styles.lede}>
+              Six years designing web and mobile products. Now UI/UX Designer at
+              Idealoft Studio.
+            </p>
+            <div className={styles.links2}>
+              <a href="#work">
+                See selected work <span aria-hidden="true">&darr;</span>
+              </a>
+              <a href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer">
+                Resume <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
-
-        <ul className={styles.facts} aria-label="At a glance">
-          <li>
-            <strong>6 yrs</strong>
-            <span>product design</span>
-          </li>
-          <li>
-            <strong>8</strong>
-            <span>case studies</span>
-          </li>
-          <li>
-            <strong>4</strong>
-            <span>industries</span>
-          </li>
-        </ul>
       </div>
     </section>
   );

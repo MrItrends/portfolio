@@ -35,14 +35,7 @@ export default function RootLayout({
         />
         <link
           rel="preload"
-          href="/fonts/PPMori-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/PPMori-SemiBold.woff2"
+          href="/fonts/Archivo-Variable.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
