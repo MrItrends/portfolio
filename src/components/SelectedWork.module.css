@@ -50,7 +50,7 @@
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: clamp(24px, 2.8vw, 40px);
+  border-radius: var(--radius-media);
   background: var(--color-soft);
 }
 

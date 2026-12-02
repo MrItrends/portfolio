@@ -110,6 +110,8 @@
   aspect-ratio: 3 / 2;
   margin: 0 0 var(--space-8);
   overflow: hidden;
+  border-radius: var(--radius-media);
+  isolation: isolate;
   background: var(--color-ink);
 }
 
@@ -123,6 +125,8 @@
   aspect-ratio: 1267 / 550;
   margin: 0 0 var(--space-8);
   overflow: hidden;
+  border-radius: var(--radius-media);
+  isolation: isolate;
   background: var(--color-ink);
 }
 
@@ -175,6 +179,8 @@
   position: relative;
   aspect-ratio: 3012 / 1471;
   overflow: hidden;
+  border-radius: var(--radius-media);
+  isolation: isolate;
   background: var(--color-ink);
 }
 
