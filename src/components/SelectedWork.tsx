@@ -4,9 +4,8 @@ import FadeImage from "./FadeImage";
 import styles from "./SelectedWork.module.css";
 
 /**
- * Work grid — every tile is labelled (title, domain, one line on what it is and
- * what was done) without needing a hover, so it reads on a phone. Only finished
- * case studies are shown.
+ * Work grid — large rounded covers, each with a title, a domain and one short
+ * line. Only finished case studies are shown.
  */
 export default function SelectedWork() {
   const live = PROJECTS.filter((p) => !p.comingSoon);
@@ -14,7 +13,7 @@ export default function SelectedWork() {
   return (
     <section id="work" className={styles.work} aria-label="Selected work">
       <div className={styles.head}>
-        <h2 className={styles.label}>Selected work</h2>
+        <h2 className={`display ${styles.title2}`}>Selected work</h2>
         <span className={styles.count}>{live.length} case studies</span>
       </div>
 
@@ -45,13 +44,10 @@ export default function SelectedWork() {
               </div>
               <div className={styles.caption}>
                 <div className={styles.titleRow}>
-                  <span className={styles.title}>{p.title}</span>
+                  <span className={styles.name}>{p.title}</span>
                   <span className={styles.category}>{p.category}</span>
                 </div>
-                {p.blurb && <p className={styles.blurb}>{p.blurb}</p>}
-                <span className={styles.cta}>
-                  Read case study <span aria-hidden="true">&rarr;</span>
-                </span>
+                {p.tagline && <p className={styles.tagline}>{p.tagline}</p>}
               </div>
             </Link>
           </li>

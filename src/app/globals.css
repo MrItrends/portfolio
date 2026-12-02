@@ -4,32 +4,29 @@
    Only two colors. Typographic-first. Strict grid.
    ========================================================= */
 
-/* ---------- Typeface: PP Mori (self-hosted) ----------
-   Drop the .woff2 files into /public/fonts (see fonts/README.md).
-   Until then, the grotesque fallback stack is used gracefully.
-   Only Regular (400) and Medium (500) — no Thin/Black. */
+/* ---------- Typeface: Archivo (variable, SIL OFL) ----------
+   One variable file covers weight 100–900 and width 62–125. Headlines use
+   the heavy + condensed corner (wght 820, wdth 62); body uses the normal width. */
 @font-face {
-  font-family: "PP Mori";
-  src: url("/fonts/PPMori-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "PP Mori";
-  src: url("/fonts/PPMori-SemiBold.woff2") format("woff2");
-  font-weight: 500;
+  font-family: "Archivo";
+  src: url("/fonts/Archivo-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
   /* Color — the only two values outside project pages */
-  --color-bg: #f1f1f1;
-  --color-ink: #070707;
+  --color-bg: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-muted: #6b6b6b;
+  --color-soft: #f2f2f0;
+  --color-night: #000000;
+  --color-on-night: #f4f4f2;
 
   /* Type family */
-  --font-sans: "PP Mori", "Helvetica Neue", Helvetica, Arial, system-ui,
+  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, system-ui,
     sans-serif;
 
   /* Fluid type scale (desktop-first, scales down cleanly) */
@@ -61,14 +58,14 @@
 
   /* Layout — strict grid */
   --container-max: 1600px;
-  --page-margin: clamp(24px, 6vw, 120px);
+  --page-margin: clamp(20px, 3.34vw, 48px);
   --grid-columns: 12;
   --grid-gutter: clamp(16px, 2vw, 32px);
 
   /* Motion — invisible, 200–500ms max */
   /* One easing for everything: fast out of the blocks, long soft landing
      (expo-out). Hovers feel immediate, reveals feel settled. */
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --reveal-distance: 18px;
   --reveal-duration: 680ms;
@@ -76,15 +73,8 @@
   --duration-base: 320ms;
   --duration-slow: 480ms;
 
-  /* Cardboard paper-grain texture, tiled under the base color everywhere a
-     section paints its own opaque background. --grain-softness is how much of
-     the page colour is washed over it: 0% = raw texture, 100% = flat. At 50%
-     the speckle contrast is halved so the work and type lead, not the paper. */
-  --grain-softness: 50%;
-  --grain-wash: color-mix(in srgb, var(--color-bg) var(--grain-softness), transparent);
-  --bg-grain:
-    linear-gradient(var(--grain-wash), var(--grain-wash)),
-    url("/images/cardboard-texture.webp");
+  /* Flat, clean surfaces — no texture. Kept as a token so existing sections keep working. */
+  --bg-grain: none;
 }
 
 /* ---------- Reset ---------- */
@@ -179,6 +169,17 @@ html.js-motion [data-reveal][data-in] {
 
 main {
   animation: page-in var(--reveal-duration) var(--ease) both;
+}
+
+/* ---------- Display type (headlines) ---------- */
+.display {
+  font-weight: 820;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.004em;
+  text-wrap: balance;
 }
 
 /* ---------- Layout utilities ---------- */
