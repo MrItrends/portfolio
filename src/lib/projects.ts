@@ -8,6 +8,8 @@ export type Project = {
   /** Which row of the work grid it sits in, and the picture's width ÷ height. */
   row?: number;
   ratio?: number;
+  /** Name of the short preview loop in /public/work-video (no extension). */
+  video?: string;
   /** A short caption (under ~55 chars) for the home grid. */
   tagline?: string;
   /** Your role on the project. */
@@ -23,14 +25,14 @@ export type Project = {
 // Order = display order (strongest proof first). Coming-soon entries stay at
 // the end and are not shown on the home page until they are ready.
 export const PROJECTS: Project[] = [
-  { slug: "nedi", row: 1, ratio: 1.333, title: "NEDI", category: "EdTech · Government", tagline: "National education-data platform. Designed the MVP for a client.", blurb: "National education-data platform for Nigeria. Designed the MVP for a client.", role: "Product Designer", image: "/images/work/nedi-v2.webp" },
-  { slug: "spal", row: 1, ratio: 0.666, title: "SPAL", category: "Fintech · AI", tagline: "AI sales app for small businesses. 80+ users.", blurb: "AI sales and expense app for small businesses. Designed, built and tried by 80+ people.", role: "Product Designer", image: "/images/decor/cover-spal.webp" },
-  { slug: "nomnom", row: 2, ratio: 1.333, title: "NomNom", category: "Prediction Markets", tagline: "Prediction markets that feel like social media.", blurb: "Prediction-market app where users bet yes or no on real events. Prototype tested, then handed to developers.", role: "Product Designer", image: "/images/work/nomnom.webp" },
-  { slug: "skillspace", row: 2, ratio: 1.374, title: "Skillspace", category: "HR Tech", tagline: "Hiring, end to end, in one platform.", blurb: "Hiring platform that lets technical hiring managers run recruitment end to end, with no third-party tools.", role: "Product Designer", image: "/images/decor/cover-skillspace.webp" },
-  { slug: "moodoo", row: 1, ratio: 0.624, title: "Moodoo", category: "Wellbeing", tagline: "Spot team burnout before it happens.", blurb: "Mood-tracking app that shows managers how their team is doing before burnout hits.", role: "Product Designer", image: "/images/decor/cover-moodoo.webp" },
-  { slug: "anybuy", row: 2, ratio: 1.374, title: "Anybuy", category: "E-commerce · AI experiment", tagline: "AI-built marketplace experiment. Not launched.", blurb: "Pre-loved marketplace concept built with AI as an experiment: escrow and PIN handoff so what you buy is what you get. Not launched.", role: "Product Designer", image: "/images/decor/cover-anybuy.webp" },
-  { slug: "relief-now", row: 3, ratio: 1.374, title: "Relief Now", category: "Healthtech", tagline: "Booking site for non-surgical pain relief, NYC.", blurb: "Booking platform for non-surgical pain relief for athletes and high-profile patients in New York.", role: "Product Designer", image: "/images/decor/cover-relief.webp" },
-  { slug: "robolearn", row: 3, ratio: 2.0, title: "RoboLearn", category: "EdTech · Robotics", tagline: "Robotics for kids. 500+ students.", blurb: "Guided robotics learning for kids and teens, with modules, daily challenges and a leaderboard.", role: "Product Designer", image: "/images/work/robolearn.webp" },
+  { slug: "nedi", video: "nedi", row: 1, ratio: 1.333, title: "NEDI", category: "EdTech · Government", tagline: "National education-data platform. Designed the MVP for a client.", blurb: "National education-data platform for Nigeria. Designed the MVP for a client.", role: "Product Designer", image: "/images/work/nedi-v2.webp" },
+  { slug: "spal", video: "spal", row: 1, ratio: 0.666, title: "SPAL", category: "Fintech · AI", tagline: "AI sales app for small businesses. 80+ users.", blurb: "AI sales and expense app for small businesses. Designed, built and tried by 80+ people.", role: "Product Designer", image: "/images/decor/cover-spal.webp" },
+  { slug: "nomnom", video: "nomnom", row: 2, ratio: 1.333, title: "NomNom", category: "Prediction Markets", tagline: "Prediction markets that feel like social media.", blurb: "Prediction-market app where users bet yes or no on real events. Prototype tested, then handed to developers.", role: "Product Designer", image: "/images/work/nomnom.webp" },
+  { slug: "skillspace", video: "skillspace", row: 2, ratio: 1.374, title: "Skillspace", category: "HR Tech", tagline: "Hiring, end to end, in one platform.", blurb: "Hiring platform that lets technical hiring managers run recruitment end to end, with no third-party tools.", role: "Product Designer", image: "/images/decor/cover-skillspace.webp" },
+  { slug: "moodoo", video: "moodoo", row: 1, ratio: 0.624, title: "Moodoo", category: "Wellbeing", tagline: "Spot team burnout before it happens.", blurb: "Mood-tracking app that shows managers how their team is doing before burnout hits.", role: "Product Designer", image: "/images/decor/cover-moodoo.webp" },
+  { slug: "anybuy", video: "anybuy", row: 2, ratio: 1.374, title: "Anybuy", category: "E-commerce · AI experiment", tagline: "AI-built marketplace experiment. Not launched.", blurb: "Pre-loved marketplace concept built with AI as an experiment: escrow and PIN handoff so what you buy is what you get. Not launched.", role: "Product Designer", image: "/images/decor/cover-anybuy.webp" },
+  { slug: "relief-now", video: "relief", row: 3, ratio: 1.374, title: "Relief Now", category: "Healthtech", tagline: "Booking site for non-surgical pain relief, NYC.", blurb: "Booking platform for non-surgical pain relief for athletes and high-profile patients in New York.", role: "Product Designer", image: "/images/decor/cover-relief.webp" },
+  { slug: "robolearn", video: "robolearn", row: 3, ratio: 2.0, title: "RoboLearn", category: "EdTech · Robotics", tagline: "Robotics for kids. 500+ students.", blurb: "Guided robotics learning for kids and teens, with modules, daily challenges and a leaderboard.", role: "Product Designer", image: "/images/work/robolearn.webp" },
   { slug: "bookhive", title: "Bookhive", category: "Consumer · Social", image: "/images/decor/cover-bookhive.webp", comingSoon: true },
   { slug: "elon-musk", title: "Elon Musk", category: "Branding · Web", image: "/images/decor/cover-elon.webp", comingSoon: true },
   { slug: "easyreceipt", title: "EasyReceipt", category: "Fintech", image: "/images/decor/cover-easyreceipt.webp", comingSoon: true },

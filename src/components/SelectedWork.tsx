@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PROJECTS, type Project } from "@/lib/projects";
-import FadeImage from "./FadeImage";
+import CardMedia from "./CardMedia";
 import styles from "./SelectedWork.module.css";
 
 /**
@@ -41,19 +41,12 @@ export default function SelectedWork() {
                     style={{ flexGrow: ratio, ["--r" as string]: ratio }}
                   >
                     <Link href={`/work/${p.slug}`} className={styles.link}>
-                      <div className={styles.media}>
-                        {p.image && (
-                          <FadeImage
-                            src={p.image}
-                            alt={`${p.title} — ${p.category}`}
-                            fill
-                            quality={90}
-                            priority={i < 3}
-                            sizes="(max-width: 900px) 100vw, 45vw"
-                            className={styles.img}
-                          />
-                        )}
-                      </div>
+                      <CardMedia
+                        src={p.image}
+                        alt={`${p.title} — ${p.category}`}
+                        video={p.video}
+                        priority={i < 3}
+                      />
                       <div className={styles.caption}>
                         <div className={styles.titleRow}>
                           <span className={styles.name}>{p.title}</span>

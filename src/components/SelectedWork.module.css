@@ -66,6 +66,22 @@
   transform: scale(1.04);
 }
 
+/* The preview loop, laid over the picture and faded in while it plays. */
+.clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.clipOn {
+  opacity: 1;
+}
+
 .caption {
   display: flex;
   flex-direction: column;
