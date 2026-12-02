@@ -21,3 +21,10 @@ export function hideChatWhileVisible(el: Element, rootMargin = "-45% 0px -45% 0p
     root.classList.toggle("scan-active", active.size > 0);
   };
 }
+
+/** Hide or show the chat avatar on demand (e.g. while a hover preview is open). */
+export function setChatHidden(key: Element, hidden: boolean) {
+  if (hidden) active.add(key);
+  else active.delete(key);
+  document.documentElement.classList.toggle("scan-active", active.size > 0);
+}
