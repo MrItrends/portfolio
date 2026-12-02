@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { SITE, mailto } from "@/lib/site";
 import HeroFilm from "./HeroFilm";
 import HeroHeadline from "./HeroHeadline";
 import styles from "./Hero.module.css";
@@ -9,6 +9,8 @@ import styles from "./Hero.module.css";
  * else. Plain server-rendered content, never hidden behind an animation.
  */
 export default function Hero() {
+  const email = mailto();
+
   return (
     <section className={styles.hero} aria-label="Introduction">
       <header className={styles.nav}>
@@ -56,6 +58,11 @@ export default function Hero() {
               <a href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer">
                 Resume <span aria-hidden="true">↗</span>
               </a>
+              {email && (
+                <a href={email}>
+                  Send an email <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
