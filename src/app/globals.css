@@ -174,15 +174,17 @@ main {
   animation: page-in var(--reveal-duration) var(--ease) both;
 }
 
-/* ---------- Display type (headlines) ---------- */
+/* ---------- Display type (headlines) ----------
+   Sentence case, tight and bold, at normal width. */
 .display {
-  font-weight: 820;
-  font-stretch: 62%;
-  font-variation-settings: "wdth" 62;
-  text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: -0.004em;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   text-wrap: balance;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* ---------- Layout utilities ---------- */
