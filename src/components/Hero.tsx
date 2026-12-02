@@ -1,5 +1,6 @@
 import { SITE } from "@/lib/site";
 import HeroFilm from "./HeroFilm";
+import HeroHeadline from "./HeroHeadline";
 import styles from "./Hero.module.css";
 
 /**
@@ -33,9 +34,7 @@ export default function Hero() {
       </header>
 
       <div className={styles.body} id="top">
-        <h1 className={`display ${styles.headline}`}>
-          Product designer for fintech, edtech &amp; AI.
-        </h1>
+        <HeroHeadline />
 
         <HeroFilm />
 
