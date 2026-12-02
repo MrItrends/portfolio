@@ -71,9 +71,26 @@
 }
 
 .headline {
+  position: relative;
   margin: 0;
   font-size: clamp(2.825rem, 8.249vw, 8.1925rem);
   max-width: 100%;
+}
+
+/* Every phrase stacked in one cell, invisible — sets the headline's height. */
+.sizer {
+  display: grid;
+  visibility: hidden;
+}
+
+.sizer > span {
+  grid-area: 1 / 1;
+}
+
+/* The live, scrambling text, laid over the reserved space. */
+.live {
+  position: absolute;
+  inset: 0;
 }
 
 .film {
