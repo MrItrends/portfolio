@@ -43,6 +43,23 @@ export default function ScanStage() {
   const factRefs = useRef<(HTMLLIElement | null)[]>([]);
   const doneRef = useRef<HTMLParagraphElement>(null);
 
+  // Hide the floating chat avatar while this scene is on screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const root = document.documentElement;
+    // Only once the scene reaches the middle of the screen — not while its top edge peeks in.
+    const io = new IntersectionObserver(
+      ([e]) => root.classList.toggle("scan-active", e.isIntersecting),
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    io.observe(section);
+    return () => {
+      io.disconnect();
+      root.classList.remove("scan-active");
+    };
+  }, []);
+
   useEffect(() => {
     const section = sectionRef.current;
     const figure = figureRef.current;

@@ -21,6 +21,25 @@
 }
 
 /* He just stands there, in the corner — no box, no background. */
+/* Tucked away while the scan scene is on screen, so there's only one Joshua. */
+.launcherWrap {
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease),
+    visibility 0s linear 0s;
+}
+
+:global(html.scan-active) .launcherWrap {
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease),
+    visibility 0s linear 0.4s;
+}
+
 .launcher {
   position: relative;
   display: block;
