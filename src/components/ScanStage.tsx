@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { BODIES } from "@/lib/avatar/sprites";
+import { hideChatWhileVisible } from "@/lib/hideChat";
 import styles from "./ScanStage.module.css";
 
 /**
@@ -47,17 +48,7 @@ export default function ScanStage() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const root = document.documentElement;
-    // Only once the scene reaches the middle of the screen — not while its top edge peeks in.
-    const io = new IntersectionObserver(
-      ([e]) => root.classList.toggle("scan-active", e.isIntersecting),
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    io.observe(section);
-    return () => {
-      io.disconnect();
-      root.classList.remove("scan-active");
-    };
+    return hideChatWhileVisible(section);
   }, []);
 
   useEffect(() => {

@@ -9,14 +9,6 @@
 
 .portrait {
   position: relative;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius-media);
-  overflow: hidden;
-  background: var(--color-soft);
-}
-
-.img {
-  object-fit: cover;
 }
 
 .copy {
@@ -73,7 +65,7 @@
     padding: 64px var(--page-margin);
   }
   .portrait {
-    max-width: 20rem;
+    max-width: 22rem;
   }
   .role {
     grid-template-columns: 3.5rem minmax(0, 1fr);

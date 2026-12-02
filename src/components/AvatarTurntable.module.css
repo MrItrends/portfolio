@@ -1,0 +1,74 @@
+.stage {
+  --fig: 78%;
+  --rot: 0deg;
+  --spread: 1;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  background: var(--color-soft);
+  touch-action: pan-y; /* vertical scroll still works; horizontal drag turns him */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.grabbing {
+  cursor: grabbing;
+}
+
+/* Soft contact shadow under the feet; widens a little as he turns. */
+.shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 46%;
+  height: 4.5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 10, 0.28), transparent);
+  transform: translateX(-50%) scaleX(var(--spread));
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.16s var(--ease);
+  pointer-events: none;
+}
+
+/* Rotation lives on this wrapper; a mirrored view flips only the image inside. */
+.pos {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  height: var(--fig); /* % of the stage, so the figure always has headroom */
+  transform: translateX(-50%) perspective(900px) rotateY(var(--rot));
+  transform-origin: 50% 90%;
+}
+
+.pos img {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+.stage[data-view="front"] .front,
+.stage[data-view="tq"] .tq,
+.stage[data-view="tqm"] .tqm {
+  opacity: 1;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
