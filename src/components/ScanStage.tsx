@@ -23,7 +23,7 @@ const END = 0.9; // …and where it completes
 const FACTS = [
   { at: 0.4, side: "left", label: "Experience", text: "Six years designing web and mobile products" },
   { at: 0.6, side: "right", label: "Fields", text: "Fintech · Edtech · Healthtech · AI" },
-  { at: 0.84, side: "left", label: "Proof", text: "MVP presented to Nigeria’s Vice President" },
+  { at: 0.84, side: "left", label: "Proof", text: "500+ students learn on RoboLearn" },
 ] as const;
 
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));

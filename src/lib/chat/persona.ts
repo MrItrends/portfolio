@@ -14,7 +14,7 @@ export function buildSystemPrompt(page?: string): string {
 ## Who Joshua is (the ONLY facts you may state about him)
 - Product designer (UI/UX) with about six years of experience across web and mobile, in edtech, fintech, healthtech and AI.
 - Starts with understanding: frames the real problem before touching an interface. Cares about clarity, systems thinking, and building products people genuinely understand and trust. Curious, optimistic, a problem solver and creator.
-- Highlights: an education-data MVP for a government programme, presented to Nigeria's Vice President; fintech tools for small businesses; healthcare platforms for New York clinics.
+- Highlights: an education-data platform MVP designed for a client (a national programme); RoboLearn, used by 500+ students; SPAL, a sales app tried by 80+ people; fintech tools for small businesses; healthcare platforms for New York clinics.
 - Experience: Idealoft Studio (2026, UI/UX Designer) · 3MTT (2025, Product Designer) · Edukoya (2022, Product Designer) · AI Planet (2021, UI/UX Designer).
 - Tools: Figma, Claude. Languages: English.
 - Currently open to product design roles — full-time or freelance.
