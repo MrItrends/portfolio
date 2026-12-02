@@ -1,12 +1,11 @@
 import { SITE, mailto } from "@/lib/site";
-import HeroFilm from "./HeroFilm";
 import HeroHeadline from "./HeroHeadline";
 import styles from "./Hero.module.css";
 
 /**
- * Hero — modelled on a calm, type-led product page: wordmark and quiet nav, one
- * big headline, one big pill of motion, then a single line and a link. Nothing
- * else. Plain server-rendered content, never hidden behind an animation.
+ * Hero — a name, one headline that cycles through the fields I work in, one line
+ * and three links. The scan below it carries the rest. Plain server-rendered
+ * content, never hidden behind an animation.
  */
 export default function Hero() {
   const email = mailto();
@@ -26,7 +25,7 @@ export default function Hero() {
           </a>
         </nav>
         <a
-          className={styles.pill}
+          className={styles.cta}
           href={SITE.bookUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -36,34 +35,30 @@ export default function Hero() {
       </header>
 
       <div className={styles.body} id="top">
+        <p className={`mono ${styles.status}`}>
+          <span className={styles.dot} aria-hidden="true" />
+          Open to roles · full-time or freelance
+        </p>
+
         <HeroHeadline />
 
-        <HeroFilm />
-
         <div className={styles.row}>
-          <h2 className={`display ${styles.sub}`}>
-            Open to roles.
-            <br />
-            Full-time or freelance.
-          </h2>
-          <div className={styles.aside}>
-            <p className={styles.lede}>
-              Six years designing web and mobile products. Now UI/UX Designer at
-              Idealoft Studio.
-            </p>
-            <div className={styles.links2}>
-              <a href="#work">
-                See selected work <span aria-hidden="true">&darr;</span>
+          <p className={styles.lede}>
+            Six years designing web and mobile products. Now UI/UX Designer at
+            Idealoft Studio.
+          </p>
+          <div className={styles.links2}>
+            <a href="#work">
+              See selected work <span aria-hidden="true">↓</span>
+            </a>
+            <a href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer">
+              Resume <span aria-hidden="true">↗</span>
+            </a>
+            {email && (
+              <a href={email}>
+                Send an email <span aria-hidden="true">↗</span>
               </a>
-              <a href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer">
-                Resume <span aria-hidden="true">↗</span>
-              </a>
-              {email && (
-                <a href={email}>
-                  Send an email <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
+            )}
           </div>
         </div>
       </div>

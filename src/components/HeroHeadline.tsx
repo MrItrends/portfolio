@@ -7,14 +7,14 @@ const LEAD = "Product designer for";
 
 /** Every field I work in. Keep each short enough to sit on one line at desktop. */
 const PHRASES = [
-  "Fintech, edtech & AI.",
-  "Healthtech, SaaS & AI.",
-  "E-commerce & HR tech.",
-  "Wellbeing & games.",
+  "fintech, edtech & AI.",
+  "healthtech, SaaS & AI.",
+  "e-commerce & HR tech.",
+  "wellbeing & games.",
 ];
 
 // Narrow, code-like characters only, so a scrambling line is never wider than the real one.
-const GLYPHS = "ABCDEFGHKNOPRSTUVXZ0123456789";
+const GLYPHS = "abcdeghknopqsuvxz0123456789";
 const FIRST_HOLD = 3200; // ms the first phrase stays still on load
 const HOLD = 3000; // ms each phrase stays
 const DURATION = 950; // ms for one scramble

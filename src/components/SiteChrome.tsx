@@ -5,6 +5,7 @@ import Script from "next/script";
 import CookieConsent from "./CookieConsent";
 import ChatWidget from "./ChatWidget";
 import MotionReveal from "./MotionReveal";
+import SmoothScroll from "./SmoothScroll";
 
 const GA_ID = "G-RE14FKKR6L";
 
@@ -23,6 +24,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <CookieConsent />
       <ChatWidget />
       <MotionReveal />
+      <SmoothScroll />
 
       {/* Google Analytics (gtag.js) — loads on every public route. */}
       <Script

@@ -7,9 +7,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer} id="contact">
       <h2 className={`display ${styles.line}`}>
-        Let&rsquo;s work
-        <br />
-        together.
+        Let&rsquo;s talk.
       </h2>
 
       <div className={styles.actions}>
