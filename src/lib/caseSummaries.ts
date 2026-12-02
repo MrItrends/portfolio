@@ -14,7 +14,7 @@ export const CASE_SUMMARIES: Record<string, CaseSummaryData> = {
       "Nigeria needed one national education-data platform — a single source of truth from early years to tertiary — usable by officials, schools, edtech companies, donors and analysts.",
     did: "Designed the full MVP: onboarding that routes six user types to their own dashboard, a government dashboard across eight data areas, an AI sandbox for questions about the education system, and an edtech portal for schools.",
     result:
-      "The MVP was presented to the Vice President of Nigeria. It is now with the Federal Government.",
+      "Delivered the full MVP design for a client, who took it to the federal government.",
   },
   spal: {
     problem:

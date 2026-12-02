@@ -1,139 +1,78 @@
-/* Selected work — a pinned heading, with the projects scrolling over it. */
+/* Selected work — a tight grid of equal cards, in the same calm style as the hero. */
 
 .work {
-  position: relative;
   background: var(--color-bg);
-  padding: 0 var(--page-margin) clamp(5rem, 9vw, 9rem);
+  padding: 0 var(--page-margin) clamp(4rem, 7vw, 7rem);
 }
 
-/* The heading stays put under the nav while the cards slide past. */
-.pinned {
-  position: sticky;
-  top: 76px;
-  z-index: 0;
+.head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding-top: clamp(1rem, 2vw, 2rem);
-  pointer-events: none;
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
 }
 
 .title {
   margin: 0;
-  font-size: clamp(3.4rem, 12.6vw, 13rem);
-  line-height: 0.88;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.19375rem, 4.03vw, 3.9rem);
 }
 
 .count {
   font-size: 0.875rem;
   color: var(--color-muted);
-  padding-bottom: 0.9rem;
+  padding-bottom: 0.4rem;
 }
 
-/* ---------- Staggered grid ---------- */
+/* Six columns: normal cards take two (three across), wide cards take three. */
 .grid {
-  position: relative;
-  z-index: 1; /* cards pass over the pinned heading */
   list-style: none;
-  margin: clamp(2rem, 4vw, 4rem) 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  row-gap: clamp(3.5rem, 8vw, 8rem);
-  align-items: start;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(2rem, 3vw, 2.75rem) clamp(0.75rem, 1vw, 1rem);
 }
 
-.big.L {
-  grid-column: 1 / 9;
-}
-.big.R {
-  grid-column: 5 / 13;
-}
-.tall.L {
-  grid-column: 1 / 5;
-}
-.tall.R {
-  grid-column: 9 / 13;
-}
-.half.L {
-  grid-column: 1 / 7;
-}
-.half.R {
-  grid-column: 7 / 13;
+.item {
+  grid-column: span 2;
 }
 
-/* Cards on the right drop a little, so the page zig-zags down. */
-.R {
-  margin-top: clamp(3rem, 9vw, 9rem);
+.wide {
+  grid-column: span 3;
 }
 
 .link {
   display: block;
 }
 
-/* ---------- Media ---------- */
+/* The card: its own backdrop, the mockup already inset inside the picture. */
 .media {
   position: relative;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-media);
   background: var(--color-soft);
   isolation: isolate;
 }
 
-.media_big,
-.media_half {
-  aspect-ratio: 16 / 10;
-}
-
-.media_tall {
-  aspect-ratio: 4 / 5;
+.wide .media {
+  aspect-ratio: 2 / 1;
 }
 
 .img {
   object-fit: cover;
-  transition: transform 1s var(--ease);
+  transition: transform 0.9s var(--ease);
 }
 
 .link:hover .img {
-  transform: scale(1.035);
+  transform: scale(1.04);
 }
 
-/* The picture drifts slowly inside its frame as you scroll (where supported). */
-@supports (animation-timeline: view()) {
-  .media .img {
-    inset: -6% 0 -6% 0 !important;
-    height: 112% !important;
-    animation: drift linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-  .media .img {
-    transition: scale 1s var(--ease);
-  }
-  .link:hover .img {
-    scale: 1.035;
-  }
-  @keyframes drift {
-    from {
-      transform: translateY(-4%);
-    }
-    to {
-      transform: translateY(4%);
-    }
-  }
-}
-
-/* ---------- Caption ---------- */
 .caption {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  /* Opaque, so a caption never fights the pinned heading behind it. */
-  margin-top: 0;
-  padding: 1.1rem 0.25rem 0.4rem;
-  background: var(--color-bg);
+  padding: 1rem 0.25rem 0;
 }
 
 .titleRow {
@@ -161,32 +100,25 @@
   color: var(--color-muted);
 }
 
-/* ---------- Narrow screens: one calm column, no pinning ---------- */
-@media (max-width: 900px) {
-  .pinned {
-    position: static;
-    padding-top: 1.5rem;
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .title {
-    font-size: clamp(3rem, 15vw, 6rem);
+  .item {
+    grid-column: span 1;
   }
+  .wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;
-    row-gap: 3rem;
-    margin-top: 1.5rem;
+    gap: 2.25rem;
   }
   .item,
-  .big.L,
-  .big.R,
-  .tall.L,
-  .tall.R,
-  .half.L,
-  .half.R {
-    grid-column: 1 / -1;
-    grid-row: auto !important;
-    margin-top: 0;
-  }
-  .media_tall {
-    aspect-ratio: 4 / 4.4;
+  .wide {
+    grid-column: span 1;
   }
 }

@@ -22,10 +22,9 @@ export default function About() {
         </h2>
         <p className={styles.text}>
           I frame the real problem before touching a screen. Six years across
-          edtech, fintech, healthtech and AI, from a government data MVP
-          presented to Nigeria&rsquo;s Vice President to healthcare platforms for
-          New York clinics.
-        </p>
+          edtech, fintech, healthtech and AI &mdash; and I build too: ten
+          products shipped with AI, from a robotics platform with 500+ students
+          to a sales app used by 80+ small businesses.</p>
 
         <ul className={styles.roles} aria-label="Experience">
           {ROLES.map((r) => (
