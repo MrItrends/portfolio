@@ -9,7 +9,8 @@ const LEAD = "Product designer for";
 const PHRASES = [
   "fintech, edtech & AI.",
   "healthtech, SaaS & AI.",
-  "e-commerce & HR tech.",
+  // U+2060 (word joiner) after the hyphen: "e-commerce" can never split across lines.
+  "e-\u2060commerce & HR tech.",
   "wellbeing & games.",
 ];
 
@@ -97,12 +98,12 @@ export default function HeroHeadline() {
       <span className={styles.sizer} aria-hidden="true">
         {PHRASES.map((p) => (
           <span key={p}>
-            {LEAD} {p}
+            <span className={styles.lead}>{LEAD}</span> {p}
           </span>
         ))}
       </span>
       <span className={styles.live} aria-hidden="true">
-        {LEAD} {text}
+        <span className={styles.lead}>{LEAD}</span> {text}
       </span>
     </h1>
   );

@@ -62,7 +62,7 @@
 
 /* ---------- Body ---------- */
 .body {
-  padding: clamp(40px, 8vh, 88px) var(--page-margin) clamp(48px, 9vh, 96px);
+  padding: clamp(40px, 8vh, 88px) var(--page-margin) clamp(40px, 7vh, 72px);
 }
 
 .status {
@@ -90,6 +90,11 @@
   margin: 0;
   font-size: clamp(2.6rem, 6.9vw, 6.9rem);
   max-width: 100%;
+}
+
+/* Two-tone: the fixed lead steps back, the changing words carry the weight. */
+.lead {
+  color: color-mix(in srgb, var(--color-ink) 36%, transparent);
 }
 
 /* Every phrase stacked in one cell, invisible — sets the headline's height. */
@@ -153,5 +158,25 @@
   .row {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ---------- Load-in: the page eases up once, in order. CSS only, so it can never stay hidden. ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status {
+    animation: rise 700ms var(--ease) both;
+  }
+  .headline {
+    animation: rise 900ms var(--ease) 80ms both;
+  }
+  .row {
+    animation: rise 900ms var(--ease) 220ms both;
   }
 }
