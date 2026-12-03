@@ -113,7 +113,7 @@
   right: 0;
   width: min(22vw, 20rem);
   aspect-ratio: 16 / 10;
-  border-radius: 18px;
+  border-radius: var(--radius-media);
   overflow: hidden;
   background: var(--color-bg);
   box-shadow: 0 18px 50px rgba(10, 10, 10, 0.18);
@@ -178,7 +178,7 @@
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
-    border-radius: 8px;
+    border-radius: var(--radius-media);
     background: var(--color-soft);
   }
 
