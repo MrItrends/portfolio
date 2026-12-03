@@ -9,7 +9,8 @@ const LEAD = "Product designer for";
 const PHRASES = [
   "fintech, edtech & AI.",
   "healthtech, SaaS & AI.",
-  "e-commerce & HR tech.",
+  // U+2060 (word joiner) after the hyphen: "e-commerce" can never split across lines.
+  "e-\u2060commerce & HR tech.",
   "wellbeing & games.",
 ];
 
