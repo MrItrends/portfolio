@@ -1,5 +1,6 @@
 import { SITE, mailto } from "@/lib/site";
 import HeroHeadline from "./HeroHeadline";
+import HeroStrip from "./HeroStrip";
 import styles from "./Hero.module.css";
 
 /**
@@ -62,6 +63,8 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      <HeroStrip />
     </section>
   );
 }
