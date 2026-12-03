@@ -14,8 +14,8 @@ export default function SpalCaseStudy() {
   return (
     <article className={styles.page}>
       <div className="container">
-        <Link href="/" className={styles.back}>
-          Home
+        <Link href="/#work" className={styles.back}>
+          All work
         </Link>
 
         <header className={styles.header}>

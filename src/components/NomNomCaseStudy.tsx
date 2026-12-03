@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { caseNumber } from "@/lib/projects";
 import CaseSummary from "./CaseSummary";
+import NomnomStage from "./NomnomStage";
 import CaseFooter from "./CaseFooter";
 import styles from "./CaseStudy.module.css";
 
@@ -13,8 +14,8 @@ export default function NomNomCaseStudy() {
   return (
     <article className={styles.page}>
       <div className="container">
-        <Link href="/" className={styles.back}>
-          Home
+        <Link href="/#work" className={styles.back}>
+          All work
         </Link>
 
         <header className={styles.header}>
@@ -43,11 +44,9 @@ export default function NomNomCaseStudy() {
           </div>
         </header>
 
-        <figure className={styles.heroFigure} style={{ aspectRatio: "1512 / 982" }}>
-          <video className={styles.heroVideo} autoPlay muted loop playsInline>
-            <source src="/images/NomNom.webm" type="video/webm" />
-          </video>
-        </figure>
+        <div className={styles.heroStage}>
+          <NomnomStage priority />
+        </div>
 
         <section className={styles.section}>
           <h2 className={styles.h2}>Building a Dynamic Onboarding</h2>
