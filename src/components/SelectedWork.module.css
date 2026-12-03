@@ -14,13 +14,17 @@
 
 .title {
   margin: 0;
-  font-size: clamp(2.19375rem, 4.03vw, 3.9rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
 }
 
 .count {
   font-size: 0.875rem;
   color: var(--color-muted);
   padding-bottom: 0.4rem;
+}
+
+.featureWrap {
+  margin-bottom: clamp(2.25rem, 3.4vw, 3.25rem);
 }
 
 .rows {
@@ -34,7 +38,7 @@
   margin: 0;
   padding: 0;
   display: flex;
-  gap: clamp(0.75rem, 1vw, 1rem);
+  gap: clamp(0.4rem, 0.6vw, 0.5rem);
   align-items: flex-start;
 }
 
@@ -52,7 +56,7 @@
   position: relative;
   aspect-ratio: var(--r, 1.33);
   overflow: hidden;
-  border-radius: var(--radius-media);
+  border-radius: 0;
   background: var(--color-soft);
   isolation: isolate;
 }
@@ -86,7 +90,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 1rem 0.25rem 0;
+  padding: 0.9rem 0 0;
 }
 
 .titleRow {
@@ -97,9 +101,9 @@
 }
 
 .name {
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: -0.012em;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
 }
 
 .category {
@@ -109,7 +113,7 @@
 
 .tagline {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.35;
   color: var(--color-muted);
 }

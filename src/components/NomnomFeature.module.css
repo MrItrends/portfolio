@@ -1,0 +1,87 @@
+/* Feature tile — square corners, the app large and bleeding off the bottom edge. */
+
+.feature {
+  display: block;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1296 / 720;
+  overflow: hidden;
+  background: rgb(0, 40, 63); /* the panel's own navy, so there is never a seam */
+  isolation: isolate;
+}
+
+.panel {
+  object-fit: cover;
+}
+
+/* Sits exactly over the middle phone in the picture (numbers from the panel build). */
+.live {
+  position: absolute;
+  left: 34.954%;
+  top: 8.889%;
+  width: 30.093%;
+  aspect-ratio: 390 / 836;
+  overflow: hidden;
+}
+
+.clip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.clipOn {
+  opacity: 1;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 0.9rem 0 0;
+}
+
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+
+.name {
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.category {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.tagline {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.cta {
+  flex: none;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+}
+
+.feature:hover .cta {
+  text-decoration-color: currentColor;
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PROJECTS, type Project } from "@/lib/projects";
 import CardMedia from "./CardMedia";
+import NomnomFeature from "./NomnomFeature";
 import styles from "./SelectedWork.module.css";
 
 /**
@@ -11,19 +12,27 @@ import styles from "./SelectedWork.module.css";
  */
 export default function SelectedWork() {
   const live = PROJECTS.filter((p) => !p.comingSoon);
+  const feature = live.find((p) => p.feature);
+  const rest = live.filter((p) => !p.feature);
   const rows = new Map<number, Project[]>();
-  live.forEach((p, i) => {
+  rest.forEach((p, i) => {
     const r = p.row ?? i + 1;
     rows.set(r, [...(rows.get(r) ?? []), p]);
   });
 
-  let n = 0;
+  let n = feature ? 1 : 0;
   return (
     <section id="work" className={styles.work} aria-label="Selected work">
       <div className={styles.head}>
         <h2 className={`display ${styles.title}`}>Selected work</h2>
         <span className={styles.count}>{live.length} case studies</span>
       </div>
+
+      {feature && (
+        <div className={styles.featureWrap}>
+          <NomnomFeature project={feature} />
+        </div>
+      )}
 
       <div className={styles.rows}>
         {[...rows.entries()]
