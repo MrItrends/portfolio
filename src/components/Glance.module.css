@@ -1,0 +1,143 @@
+/* A calm dark break. Soft near-black, plain large type, a left column of mono labels. */
+
+.glance {
+  --ink: #f4f4f2;
+  --dim: rgba(244, 244, 242, 0.56);
+  position: relative;
+  overflow: hidden;
+  background: #131313;
+  color: var(--ink);
+  padding: clamp(4.5rem, 9vw, 9rem) var(--page-margin) 0;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  padding-bottom: clamp(5rem, 9vw, 9rem);
+}
+
+.label {
+  grid-column: 1 / 4;
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.main {
+  grid-column: 4 / 11;
+  display: grid;
+  gap: clamp(2.75rem, 5vw, 5rem);
+  align-content: start;
+}
+
+.stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(2rem, 4.05vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.stats li + li {
+  margin-top: 0.06em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.25rem, 2.4vw, 2.25rem);
+  margin: 0;
+}
+
+.facts dt {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.more {
+  justify-self: start;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(244, 244, 242, 0.4);
+  transition: text-decoration-color var(--duration-base) var(--ease);
+}
+
+.more:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The digital Joshua stands on the floor of the section, at the right of the grid. */
+.figure {
+  position: absolute;
+  right: calc(var(--page-margin) + clamp(0rem, 3vw, 3.5rem));
+  bottom: 0;
+  height: min(64vh, 31rem);
+  width: auto;
+  max-width: none;
+  user-select: none;
+  /* a faint floor glow so the dark outfit still reads against the dark ground */
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.07));
+}
+
+@media (max-width: 1100px) {
+  .main {
+    grid-column: 4 / 13;
+  }
+  .stats {
+    max-width: 22ch;
+  }
+  .figure {
+    height: min(50vh, 26rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .glance {
+    padding-top: 4rem;
+  }
+  .inner {
+    display: block;
+    padding-bottom: 2.5rem;
+  }
+  .label {
+    margin: 0 0 1.5rem;
+  }
+  .main {
+    gap: 2.5rem;
+  }
+  .stats {
+    max-width: none;
+    font-size: clamp(1.45rem, 6.9vw, 3rem);
+  }
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  /* On phones he stands centred below the text. */
+  .figure {
+    position: relative;
+    right: auto;
+    display: block;
+    height: min(46vh, 22rem);
+    margin: 0 auto;
+  }
+}
