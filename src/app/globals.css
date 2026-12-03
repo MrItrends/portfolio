@@ -77,7 +77,7 @@
   --bg-grain: none;
 
   /* One corner radius for every image and video, on every page. */
-  --radius-media: clamp(24px, 2.8vw, 40px);
+  --radius-media: 0px;
 }
 
 /* ---------- Reset ---------- */

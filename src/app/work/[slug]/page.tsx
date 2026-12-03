@@ -10,6 +10,7 @@ import ReliefNowCaseStudy from "@/components/ReliefNowCaseStudy";
 import MoodooCaseStudy from "@/components/MoodooCaseStudy";
 import AnybuyCaseStudy from "@/components/AnybuyCaseStudy";
 import SkillspaceCaseStudy from "@/components/SkillspaceCaseStudy";
+import SiteNav from "@/components/SiteNav";
 import styles from "./page.module.css";
 
 export function generateStaticParams() {
@@ -28,7 +29,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudy({
+async function CaseStudyBody({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -58,5 +59,16 @@ export default async function CaseStudy({
         <p className={styles.status}>Case study in progress.</p>
       </div>
     </main>
+  );
+}
+
+export default async function CaseStudy(props: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <>
+      <SiteNav />
+      <CaseStudyBody {...props} />
+    </>
   );
 }

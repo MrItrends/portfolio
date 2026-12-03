@@ -1,5 +1,6 @@
 .page {
-  padding-block: var(--space-7) var(--space-9);
+  padding-block: var(--space-5) var(--space-8);
+  counter-reset: sec;
   /* Eases in as a whole when you arrive from the work grid. */
   animation: pageIn var(--reveal-duration) var(--ease) both;
 }
@@ -13,10 +14,12 @@
 
 .back {
   display: inline-block;
-  font-size: var(--text-sm);
-  letter-spacing: 0.02em;
-  opacity: 0.55;
-  transition: opacity var(--duration-base) var(--ease);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color var(--duration-base) var(--ease);
 }
 
 .back::before {
@@ -24,29 +27,30 @@
 }
 
 .back:hover {
-  opacity: 1;
+  color: var(--color-ink);
 }
 
 /* ---------- Header ---------- */
 .header {
-  margin-block: var(--space-6) var(--space-7);
-  /* 60% of a 1440px screen — a fixed cap, so it stays 864px on larger screens. */
-  max-width: 864px;
+  margin-block: var(--space-5) var(--space-6);
 }
 
 .kicker {
-  font-size: var(--text-sm);
-  letter-spacing: 0.04em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.55;
+  color: var(--color-muted);
   margin-bottom: var(--space-4);
 }
 
 .title {
-  font-weight: 500;
-  font-size: clamp(2.25rem, 5.5vw, 5rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.4vw, 6.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  max-width: 18ch;
   margin: 0;
 }
 
@@ -54,15 +58,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-6);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 
 .metaItem dt {
-  font-size: var(--text-sm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  opacity: 0.55;
-  margin-bottom: 2px;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
 }
 
 .metaItem dd {
@@ -73,26 +78,25 @@
 
 /* Intro sits in a readable column, larger than body. */
 .lead {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
+  max-width: 46rem;
   font-size: var(--text-lg);
   display: grid;
   gap: var(--space-3);
 }
 
-/* Live-site link — sits under the intro in the header. */
+/* Live-site link — the same quiet underlined style as the homepage links. */
 .visit {
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
-  margin-top: var(--space-6);
-  padding: 0.7em 1.3em;
-  border: 1px solid var(--color-ink);
-  border-radius: 0;
-  font-size: var(--text-sm);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: background var(--duration-base) var(--ease),
-    color var(--duration-base) var(--ease);
+  gap: 0.4em;
+  margin-top: var(--space-4);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  transition: opacity var(--duration-base) var(--ease);
 }
 
 .visit::after {
@@ -100,8 +104,7 @@
 }
 
 .visit:hover {
-  background: var(--color-ink);
-  color: var(--color-bg);
+  opacity: 0.65;
 }
 
 /* ---------- Hero visual ---------- */
@@ -117,6 +120,11 @@
 
 .heroImg {
   object-fit: cover;
+}
+
+/* Hero built from a shared stage component (NomNom): same spacing as the other heroes. */
+.heroStage {
+  margin: 0 0 var(--space-8);
 }
 
 /* Wide hero (SPAL) — poster image swaps to a reel. */
@@ -138,21 +146,41 @@
   object-fit: cover;
 }
 
-/* ---------- Sections ---------- */
+/* ---------- Sections ----------
+   A 12-column grid, like the homepage: a mono number in the left column, headings
+   and text in the wide column beside it, pictures across the full width. */
 .section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
   margin-bottom: var(--space-8);
 }
 
+.section::before {
+  counter-increment: sec;
+  content: counter(sec, decimal-leading-zero);
+  grid-column: 1 / 4;
+  grid-row: 1;
+  padding-top: 0.55rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
 .h2 {
-  font-weight: 500;
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  max-width: 24ch;
+  grid-column: 4 / 12;
+  grid-row: 1;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.7vw, 2.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  max-width: 26ch;
   margin: 0 0 var(--space-4);
 }
 
 .body {
+  grid-column: 4 / 11;
   max-width: 60ch;
   display: grid;
   gap: var(--space-3);
@@ -160,6 +188,7 @@
 }
 
 .list {
+  grid-column: 4 / 11;
   margin: var(--space-1) 0 0;
   padding-left: 1.4em;
   display: grid;
@@ -172,6 +201,7 @@
 
 /* ---------- Figures ---------- */
 .figure {
+  grid-column: 1 / -1;
   margin: var(--space-6) 0;
 }
 
@@ -235,12 +265,13 @@
 }
 
 .summaryLabel {
-  margin: 0 0 var(--space-1);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  margin: 0 0 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.55;
+  color: var(--color-muted);
 }
 
 .summaryResult p {
@@ -264,17 +295,18 @@
 }
 
 .nextLabel {
-  font-size: var(--text-sm);
-  letter-spacing: 0.04em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.55;
+  color: var(--color-muted);
 }
 
 .nextTitle {
-  font-weight: 500;
-  font-size: var(--text-2xl);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 .nextBlurb {
@@ -337,5 +369,22 @@
   .caseFooter {
     grid-template-columns: 1fr;
     gap: var(--space-5);
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    max-width: none;
+  }
+  .section {
+    display: block;
+  }
+  .section::before {
+    display: block;
+    margin-bottom: var(--space-2);
+    padding-top: 0;
+  }
+  .h2 {
+    margin-bottom: var(--space-3);
   }
 }
